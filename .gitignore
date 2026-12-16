@@ -5,3 +5,7 @@ uploads/tmp
 .vercel
 data/settings.json
 data/history.json
+
+.vercel
+data/settings.json
+data/history.json
