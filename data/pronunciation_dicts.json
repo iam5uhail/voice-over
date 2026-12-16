@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dict-hindi-story-default",
+    "name": "Hindi Storyteller Essentials",
+    "description": "Natural pronunciation fixes for common story & Hinglish words",
+    "rules": [
+      {
+        "from": "AI",
+        "to": "ए आई"
+      },
+      {
+        "from": "etc.",
+        "to": "इत्यादि"
+      },
+      {
+        "from": "Dr.",
+        "to": "डॉक्टर"
+      },
+      {
+        "from": "Mr.",
+        "to": "मिस्टर"
+      }
+    ],
+    "createdAt": "2026-12-16T18:10:40.970Z"
+  }
+]

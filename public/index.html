@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Over Studio · Text-to-Speech &amp; Voice Cloning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Banner -->
+    <div class="top-promo-bar" id="top_banner">
+      <span class="promo-dot"></span>
+      <span><strong>Voice Over Studio</strong> · 100% Free Local Acoustic Voice Cloning + Story Narration (Hindi &amp; English) · Optional Colab T4 Neural Bridge</span>
+      <button class="promo-close" onclick="document.getElementById('top_banner').style.display='none'" title="Dismiss">&times;</button>
+    </div>
+
+    <div class="app-body">
+      <!-- LEFT SIDEBAR (Cartesia-authentic dark nav) -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-lockup" onclick="switchView('tts')">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#22c55e"/>
+              </svg>
+            </span>
+            <span class="brand-text">SONICSTUDIO</span>
+          </div>
+          <span class="free-pill">FREE</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item" data-view="home" onclick="switchView('home')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+
+          <div class="nav-group-label">Models</div>
+          <button class="nav-item active" data-view="tts" onclick="switchView('tts')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+            <span>Text-to-Speech</span>
+          </button>
+          <button class="nav-item" data-view="story" onclick="switchView('story')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Story Narrator</span>
+          </button>
+
+          <div class="nav-group-label">Voices</div>
+          <button class="nav-item" data-view="library" onclick="switchView('library')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span>Voice Library</span>
+          </button>
+          <button class="nav-item" data-view="clone" onclick="switchView('clone')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>Instant Voice Clone</span>
+          </button>
+          <button class="nav-item" data-view="pro-clone" onclick="switchView('pro-clone')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Pro Neural Clone</span>
+          </button>
+          <button class="nav-item" data-view="pronunciation" onclick="switchView('pronunciation')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>Pronunciation</span>
+          </button>
+
+          <div class="nav-group-label">Manage</div>
+          <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85.99 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66.01-1.25.4-1.51 1z"/></svg>
+            <span>Engine &amp; Colab GPU</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="user-avatar">VO</div>
+            <div class="user-meta">
+              <div class="user-name">Story Creator</div>
+              <div class="user-sub">Unlimited Local Studio</div>
+            </div>
+          </div>
+          <div class="mode-switch-bar">
+            <button class="mode-pill active" onclick="switchView('tts')">Studio</button>
+            <button class="mode-pill" onclick="switchView('story')">Stories</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="main-area">
+        <!-- VIEW 1: TEXT-TO-SPEECH (Exact Cartesia Workspace) -->
+        <section class="view-pane active" id="view_tts">
+          <header class="view-topbar">
+            <h1>Text-to-Speech</h1>
+            <div class="topbar-actions">
+              <span class="active-voice-chip" id="topbar_voice_chip" onclick="switchView('library')" title="Click to browse voices">
+                <span class="dot"></span>
+                <span id="topbar_voice_name">Loading voice...</span>
+              </span>
+              <button class="btn-ghost-sm" onclick="switchView('clone')">+ Clone Voice</button>
+            </div>
+          </header>
+
+          <div class="tts-workspace-grid">
+            <!-- Center Transcript & History -->
+            <div class="tts-center-col">
+              <div class="transcript-panel">
+                <div class="panel-header-row">
+                  <span class="mono-label">transcript</span>
+                  <div class="panel-header-controls">
+                    <select id="tts_language" class="select-dark-sm">
+                      <option value="auto">Auto (Hindi / English)</option>
+                      <option value="hi">Hindi (हिन्दी)</option>
+                      <option value="en">English (US)</option>
+                      <option value="en-in">English (India)</option>
+                    </select>
+                    <button class="btn-outline-sm" onclick="openApiModal()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                      Use API
+                    </button>
+                  </div>
+                </div>
+
+                <textarea id="tts_transcript" class="transcript-textarea" placeholder="Write something to say... (Tip: paste Hindi or English story text. Use [pause] for natural story breaths)"></textarea>
+
+                <!-- Now Playing Mini Bar (appears right above pills after generation) -->
+                <div class="now-playing-bar hidden" id="now_playing_bar">
+                  <div class="np-info">
+                    <span class="np-badge">READY</span>
+                    <span id="np_title">Generated narration</span>
+                    <span class="np-duration" id="np_duration">0.0s</span>
+                  </div>
+                  <audio id="main_audio_player" controls></audio>
+                  <a id="np_download" class="btn-outline-sm" href="#" download>Download</a>
+                </div>
+
+                <div class="transcript-footer-row">
+                  <div class="preset-pills">
+                    <button class="pill-btn" onclick="insertPreset('companion')">Companion</button>
+                    <button class="pill-btn" onclick="insertPreset('joke')">Tell me a joke</button>
+                    <button class="pill-btn" onclick="insertPreset('podcast')">Host a podcast</button>
+                    <button class="pill-btn" onclick="insertPreset('hindi_story')">Hindi Kahani</button>
+                    <button class="pill-btn" onclick="insertPreset('sad')">Sad narration</button>
+                  </div>
+
+                  <div class="generate-wrap">
+                    <select id="tts_format" class="select-dark-sm" title="Audio export format">
+                      <option value="mp3">MP3</option>
+                      <option value="wav">WAV</option>
+                    </select>
+                    <button class="btn-generate" id="btn_generate" onclick="handleGenerate()">
+                      <span id="btn_generate_text">Generate</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible History Drawer -->
+              <div class="history-drawer" id="history_drawer">
+                <div class="history-drawer-header" onclick="toggleHistoryDrawer()">
+                  <div class="history-title-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>History</span>
+                    <span class="history-count-badge" id="history_count">0</span>
+                  </div>
+                  <span class="chevron-icon" id="history_chevron">^</span>
+                </div>
+                <div class="history-list" id="history_list"></div>
+              </div>
+            </div>
+
+            <!-- Right Inspector (voice & generation_config) -->
+            <aside class="inspector-col">
+              <div class="inspector-section">
+                <div class="inspector-label-row">
+                  <span class="mono-label">voice</span>
+                  <button class="link-btn" onclick="switchView('clone')">Clone new</button>
+                </div>
+                <select id="voice_select" class="select-dark-full" onchange="onVoiceSelected()"></select>
+                <div class="selected-voice-meta" id="selected_voice_meta"></div>
+              </div>
+
+              <div class="inspector-section">
+                <span class="mono-label">model_id</span>
+                <select id="model_id" class="select-dark-full">
+                  <option value="sonic-story-local">Local Studio Voice (Free · Pitch/Tone Match)</option>
+                  <option value="sonic-calm-hd">Local Calm Narrator HD (Free · Slow Warm)</option>
+                  <option value="gemini-tts">Gemini 2.5 Story HD (Free AI Studio Key · Human Quality)</option>
+                  <option value="colab-neural">True Neural Clone (Free Colab T4 · Exact Sample Voice)</option>
+                </select>
+              </div>
+
+              <div class="inspector-section">
+                <span class="mono-label">sample_rate</span>
+                <select id="sample_rate" class="select-dark-full">
+                  <option value="44100" selected>44.1 kHz</option>
+                  <option value="48000">48.0 kHz</option>
+                  <option value="24000">24.0 kHz</option>
+                  <option value="22050">22.05 kHz</option>
+                  <option value="16000">16.0 kHz</option>
+                </select>
+              </div>
+
+              <div class="inspector-section">
+                <span class="mono-label">generation_config</span>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>speed</span>
+                    <span class="mono-val" id="val_speed">1.00x</span>
+                  </div>
+                  <input type="range" id="cfg_speed" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updateSliderReadouts()" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>volume</span>
+                    <span class="mono-val" id="val_volume">1.00x</span>
+                  </div>
+                  <input type="range" id="cfg_volume" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updateSliderReadouts()" />
+                </div>
+
+                <div class="sub-field">
+                  <span class="sub-label">emotion</span>
+                  <select id="cfg_emotion" class="select-dark-full">
+                    <option value="neutral">Select emotion (Default)</option>
+                    <option value="calm">Calm &amp; Relaxed Storyteller</option>
+                    <option value="warm">Warm &amp; Empathetic</option>
+                    <option value="sad">Sad Narration</option>
+                    <option value="suspense">Mystery / Suspense</option>
+                    <option value="excited">Excited / Energetic</option>
+                    <option value="angry">Firm / Dramatic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="inspector-section">
+                <div class="inspector-label-row">
+                  <span class="mono-label">pronunciation_dict_id</span>
+                  <button class="link-btn" onclick="switchView('pronunciation')">Manage</button>
+                </div>
+                <select id="pronunciation_dict_id" class="select-dark-full">
+                  <option value="">None (Standard)</option>
+                </select>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 2: HOME -->
+        <section class="view-pane" id="view_home">
+          <header class="view-topbar">
+            <h1>Home</h1>
+          </header>
+          <div class="page-scroll">
+            <div class="hero-card">
+              <div>
+                <h2>Free AI Voice Cloning &amp; Story Narration Studio</h2>
+                <p>Clone any voice from a 5–30 second audio sample, fine-tune calm pacing, emotions &amp; pronunciations, and narrate full Hindi or English stories without paid subscriptions.</p>
+                <div class="hero-cta-row">
+                  <button class="btn-generate" onclick="switchView('clone')">Clone a Voice Now</button>
+                  <button class="btn-outline-lg" onclick="switchView('tts')">Open Text-to-Speech</button>
+                  <button class="btn-outline-lg" onclick="switchView('story')">Open Story Narrator</button>
+                </div>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-box"><span class="stat-num" id="home_cloned_count">0</span><span class="stat-lbl">Cloned Voices</span></div>
+                <div class="stat-box"><span class="stat-num" id="home_lib_count">0</span><span class="stat-lbl">Studio Voices</span></div>
+                <div class="stat-box"><span class="stat-num" id="home_history_count">0</span><span class="stat-lbl">Generations</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: INSTANT VOICE CLONE -->
+        <section class="view-pane" id="view_clone">
+          <header class="view-topbar">
+            <h1>Instant Voice Clone</h1>
+          </header>
+          <div class="page-scroll">
+            <div class="two-col-cards">
+              <div class="card-dark">
+                <h3>1. Upload or Record Voice Sample</h3>
+                <p class="muted-text">Upload a clean 5–30 second clip (.mp3, .wav, .m4a, .ogg) with minimal background music, or record directly from your microphone.</p>
+
+                <div class="drop-zone" id="clone_drop_zone" onclick="document.getElementById('clone_file_input').click()">
+                  <input type="file" id="clone_file_input" accept="audio/*" hidden onchange="onCloneFileSelected(this.files[0])" />
+                  <div class="drop-icon">🎙️</div>
+                  <div id="clone_file_label">Click to choose audio sample or drag &amp; drop here</div>
+                  <small class="muted-text">Supports MP3, WAV, M4A, OGG, FLAC</small>
+                </div>
+
+                <div class="mic-row">
+                  <button class="btn-outline-sm" id="btn_record_mic" onclick="toggleMicRecord()">● Record Microphone</button>
+                  <span id="mic_status" class="muted-text"></span>
+                </div>
+
+                <audio id="clone_sample_preview" class="hidden full-audio" controls></audio>
+              </div>
+
+              <div class="card-dark">
+                <h3>2. Configure Cloned Voice Identity</h3>
+                <div class="form-group">
+                  <label>Voice Name *</label>
+                  <input type="text" id="clone_name" class="input-dark" placeholder="e.g. Viraj Calm Hindi Narrator" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label>Primary Language</label>
+                    <select id="clone_lang" class="select-dark-full">
+                      <option value="auto">Auto (Hindi &amp; English)</option>
+                      <option value="hi">Hindi (हिन्दी)</option>
+                      <option value="en">English (US)</option>
+                      <option value="en-in">English (India)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Sample Duration to Analyze (sec)</label>
+                    <input type="number" id="clone_duration" class="input-dark" value="25" min="3" max="45" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Style Description (Optional)</label>
+                  <input type="text" id="clone_desc" class="input-dark" placeholder="e.g. Calm documentary male voice for moral stories" />
+                </div>
+
+                <button class="btn-generate full-w" id="btn_clone_submit" onclick="submitCloneVoice('instant')">
+                  Analyze &amp; Clone Voice
+                </button>
+                <div id="clone_result_box" class="clone-result hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: VOICE LIBRARY -->
+        <section class="view-pane" id="view_library">
+          <header class="view-topbar">
+            <h1>Voice Library</h1>
+            <div class="topbar-actions">
+              <input type="text" id="library_search" class="input-dark-sm" placeholder="Search voices..." oninput="renderVoiceLibrary()" />
+              <button class="btn-generate" onclick="switchView('clone')">+ Instant Clone</button>
+            </div>
+          </header>
+          <div class="page-scroll">
+            <div class="voice-grid" id="voice_library_grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: STORY NARRATOR (Scene-by-Scene Full Story Builder) -->
+        <section class="view-pane" id="view_story">
+          <header class="view-topbar">
+            <h1>Story Script Narrator</h1>
+            <div class="topbar-actions">
+              <button class="btn-outline-sm" onclick="addStoryScene()">+ Add Scene</button>
+              <button class="btn-generate" id="btn_story_generate" onclick="generateFullStory()">Generate &amp; Merge Story</button>
+            </div>
+          </header>
+          <div class="page-scroll">
+            <div class="card-dark story-toolbar">
+              <div class="form-group" style="flex:2">
+                <label>Story Title</label>
+                <input type="text" id="story_title" class="input-dark" value="Kahani Episode 1" />
+              </div>
+              <div class="form-group" style="flex:1">
+                <label>Gap Between Scenes (ms)</label>
+                <input type="number" id="story_pause_ms" class="input-dark" value="750" min="0" max="4000" step="100" />
+              </div>
+              <div class="form-group" style="flex:1">
+                <label>Output Format</label>
+                <select id="story_format" class="select-dark-full">
+                  <option value="mp3">MP3 (Story Ready)</option>
+                  <option value="wav">WAV (Lossless)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-dark quick-split-box">
+              <label>Paste Full Story to Auto-Split into Scenes (optional)</label>
+              <div class="split-row">
+                <textarea id="story_bulk_paste" class="input-dark" rows="3" placeholder="Paste full Hindi or English story paragraphs separated by blank lines..."></textarea>
+                <button class="btn-outline-lg" onclick="autoSplitStory()">Split Into Scenes</button>
+              </div>
+            </div>
+
+            <div id="story_scenes_list" class="story-scenes-list"></div>
+
+            <div id="story_result_card" class="card-dark hidden">
+              <h3>Complete Story Narration Ready</h3>
+              <audio id="story_audio_player" class="full-audio" controls></audio>
+              <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+                <a id="story_download_btn" class="btn-generate" href="#" download>Download Full Story Audio</a>
+                <span class="muted-text" id="story_meta_text"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: PRO NEURAL CLONE (Colab Chatterbox T4 GPU) -->
+        <section class="view-pane" id="view_pro-clone">
+          <header class="view-topbar">
+            <h1>Pro Neural Clone (Free Colab T4 GPU)</h1>
+          </header>
+          <div class="page-scroll">
+            <div class="card-dark">
+              <h3>95%+ True Zero-Shot Neural Voice Cloning — Free via Google Colab T4</h3>
+              <p class="muted-text">Your PC has 8 GB RAM without an NVIDIA GPU, so running Chatterbox/XTTS locally is too heavy. With the included Colab worker script (`colab/colab_clone_server.py`), you get free T4 GPU voice cloning integrated right into this Cartesia studio!</p>
+              <div class="steps-box">
+                <p><strong>1.</strong> Open <a href="https://colab.research.google.com" target="_blank" style="color:#22c55e;">Google Colab</a> → <strong>File → Upload notebook</strong> → upload <code>colab/VoiceOver_Colab_Server.ipynb</code> from this project folder.</p>
+                <p><strong>2.</strong> Set <strong>Runtime → Change runtime type → T4 GPU</strong> and click <strong>Runtime → Run all</strong>.</p>
+                <p><strong>3.</strong> Copy the <code>https://*.trycloudflare.com</code> URL printed at the bottom of Cell 2 and paste it below.</p>
+              </div>
+              <div class="form-row-2" style="margin-top:16px;">
+                <div class="form-group">
+                  <label>Colab Neural Tunnel URL</label>
+                  <input type="text" id="pro_colab_url" class="input-dark" placeholder="https://something.trycloudflare.com" />
+                </div>
+                <div class="form-group" style="display:flex; align-items:flex-end; gap:10px;">
+                  <button class="btn-generate" onclick="saveColabSettings()">Save &amp; Connect</button>
+                  <button class="btn-outline-lg" onclick="testColabConnection()">Test Connection</button>
+                </div>
+              </div>
+              <div id="colab_status_msg" class="muted-text" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: PRONUNCIATION DICTIONARY -->
+        <section class="view-pane" id="view_pronunciation">
+          <header class="view-topbar">
+            <h1>Pronunciation Dictionaries</h1>
+          </header>
+          <div class="page-scroll">
+            <div class="two-col-cards">
+              <div class="card-dark">
+                <h3>Create Custom Pronunciation Dictionary</h3>
+                <div class="form-group">
+                  <label>Dictionary Name *</label>
+                  <input type="text" id="dict_name" class="input-dark" placeholder="e.g. Moral Stories Hindi Fixes" />
+                </div>
+                <div class="form-group">
+                  <label>Rules (Word → Spoken Spelling)</label>
+                  <div id="dict_rules_container"></div>
+                  <button class="btn-outline-sm" onclick="addDictRuleRow()" style="margin-top:8px;">+ Add Rule</button>
+                </div>
+                <button class="btn-generate" onclick="savePronunciationDict()">Save Dictionary</button>
+              </div>
+
+              <div class="card-dark">
+                <h3>Saved Dictionaries</h3>
+                <div id="dict_list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: ENGINE SETTINGS -->
+        <section class="view-pane" id="view_settings">
+          <header class="view-topbar">
+            <h1>Engine &amp; Neural Clone Settings</h1>
+          </header>
+          <div class="page-scroll">
+            <div class="card-dark" style="max-width:740px;">
+              <h3>Neural Expressiveness, Gemini Key &amp; Colab GPU Bridge</h3>
+              <div class="form-group">
+                <label>Free Google AI Studio Gemini API Key (for Gemini 2.5 Story HD human voices — optional)</label>
+                <input type="password" id="set_gemini_key" class="input-dark" placeholder="AIza... (from aistudio.google.com)" />
+              </div>
+              <div class="form-group">
+                <label>Free Colab Neural Clone URL (for 1:1 Voice Cloning — optional)</label>
+                <input type="text" id="set_colab_url" class="input-dark" placeholder="https://your-tunnel.trycloudflare.com" />
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>Exaggeration (0.1–1.0)</label>
+                  <input type="number" step="0.05" min="0.1" max="1.0" id="set_exaggeration" class="input-dark" value="0.35" />
+                </div>
+                <div class="form-group">
+                  <label>CFG Weight (0.1–1.0)</label>
+                  <input type="number" step="0.05" min="0.1" max="1.0" id="set_cfg" class="input-dark" value="0.45" />
+                </div>
+                <div class="form-group">
+                  <label>Temperature (0.1–1.0)</label>
+                  <input type="number" step="0.05" min="0.1" max="1.0" id="set_temp" class="input-dark" value="0.45" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="set_story_pauses" checked />
+                  <span>Automatically insert natural calm pauses for story narration (। / paragraphs)</span>
+                </label>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:14px;">
+                <button class="btn-generate" onclick="saveEngineSettings()">Save Settings</button>
+                <button class="btn-outline-lg" onclick="testColabConnection('set_colab_url')">Ping Colab Server</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- USE API MODAL -->
+  <div class="modal-backdrop hidden" id="api_modal" onclick="if(event.target===this) closeApiModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Local Voice Over API Snippet</h3>
+        <button class="promo-close" onclick="closeApiModal()">&times;</button>
+      </div>
+      <p class="muted-text">Call this local API from any script (like your Story Video Studio) to generate voice overs directly:</p>
+      <pre class="code-block" id="api_snippet_code"></pre>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast_box"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

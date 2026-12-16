@@ -1,0 +1,6 @@
+node_modules
+cache
+outputs
+uploads/tmp
+.git
+colab

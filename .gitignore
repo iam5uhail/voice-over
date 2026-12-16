@@ -1,0 +1,7 @@
+node_modules
+cache
+outputs
+uploads/tmp
+.vercel
+data/settings.json
+data/history.json
